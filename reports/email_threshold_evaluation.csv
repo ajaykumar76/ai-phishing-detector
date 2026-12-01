@@ -1,0 +1,6 @@
+Threshold,Spam Precision,Spam Recall,True Positives,False Positives,False Negatives,True Negatives
+0.3,0.875,1.0,77,11,0,385
+0.4,0.9375,0.974025974025974,75,5,2,391
+0.5,1.0,0.974025974025974,75,0,2,396
+0.6,1.0,0.9090909090909091,70,0,7,396
+0.7,1.0,0.8311688311688312,64,0,13,396

@@ -1,0 +1,2 @@
+Model,Threshold,Training Records,Testing Records,Accuracy,Spam Precision,Spam Recall,Spam F1,True Positives,False Positives,False Negatives,True Negatives,Training Time (s)
+Logistic Regression,0.5,2362,591,0.9932318104906938,1.0,0.9583333333333334,0.9787234042553191,92,0,4,495,2.068643599981442
