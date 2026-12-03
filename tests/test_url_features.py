@@ -60,3 +60,18 @@ def test_empty_url_rejected():
 def test_missing_hostname_rejected():
     with pytest.raises(ValueError):
         extract_url_features("/login")
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "ftp://example.com/file",
+        "javascript:alert(1)",
+        "https:///missing-host",
+        "https://example.com:invalid/",
+        "example.com/login",
+    ],
+)
+def test_non_web_or_malformed_urls_rejected(url):
+    with pytest.raises(ValueError):
+        extract_url_features(url)
+
