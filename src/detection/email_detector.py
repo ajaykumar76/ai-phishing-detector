@@ -1,4 +1,4 @@
-﻿import joblib
+import joblib
 from pathlib import Path
 
 
@@ -34,7 +34,15 @@ def predict_email(text, model=None):
     prediction = int(model.predict([text])[0])
     probabilities = model.predict_proba([text])[0]
 
+    if not hasattr(model, "classes_"):
+        raise TypeError("Email model does not expose class labels.")
+
     classes = list(model.classes_)
+    if 1 not in classes or 0 not in classes:
+        raise ValueError("Email model must contain both spam (1) and ham (0) classes.")
+
+    if len(probabilities) != len(classes):
+        raise ValueError("Email model returned an unexpected probability vector.")
 
     spam_index = classes.index(1)
     ham_index = classes.index(0)
