@@ -85,11 +85,15 @@ def extract_url_features(url):
     try:
         parsed = urlparse(url)
         hostname = parsed.hostname
+        # The detector is designed for web URLs, not arbitrary URI schemes.
+        if parsed.scheme.lower() not in ("http", "https"):
+            raise ValueError("URL scheme must be http or https.")
+        if not parsed.netloc or not hostname:
+            raise ValueError("URL must contain a valid hostname.")
+        # Accessing .port validates malformed port values (for example, :abc).
+        _ = parsed.port
     except ValueError as exc:
         raise ValueError(f"Invalid URL: {exc}") from exc
-
-    if not hostname:
-        raise ValueError("URL must contain a valid hostname.")
 
     domain, suffix, subdomain_count = _extract_domain_parts(hostname)
 
