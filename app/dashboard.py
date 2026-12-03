@@ -1,4 +1,6 @@
-﻿import streamlit as st
+import logging
+
+import streamlit as st
 
 from src.detection.email_detector import predict_email
 from src.detection.url_detector import predict_url
@@ -64,8 +66,9 @@ with email_tab:
                     f'Purpose: {result["purpose"]}'
                 )
 
-            except Exception as error:
-                st.error(f"Email analysis failed: {error}")
+            except Exception:
+                logging.exception("Email analysis failed")
+                st.error("Email analysis failed. Check the application logs for details.")
 
 
 with url_tab:
@@ -113,8 +116,9 @@ with url_tab:
                     "The application does not open or visit it."
                 )
 
-            except Exception as error:
-                st.error(f"URL analysis failed: {error}")
+            except Exception:
+                logging.exception("URL analysis failed")
+                st.error("URL analysis failed. Check the application logs for details.")
 
 
 with about_tab:
